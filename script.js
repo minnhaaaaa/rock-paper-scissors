@@ -1,5 +1,31 @@
 let humanScore = 0;
 let computerScore = 0;
+let rounds = 0;
+
+/* DOM Manipulation */
+const div = document.createElement("div");
+const body = document.querySelector("body");
+body.appendChild(div);
+
+let curr_score = document.createElement("div");
+let hChoice = document.createElement("div");
+let cChoice = document.createElement("div");
+let winner = document.createElement("div");
+div.appendChild(curr_score);
+div.appendChild(hChoice);
+div.appendChild(cChoice);
+div.appendChild(winner);
+const input = document.querySelector("#input");
+
+input.addEventListener("click",(event) => {
+    if (rounds<5){
+    humanChoice = event.target.textContent.toLowerCase();
+    playRound(humanChoice);
+    }
+    else{
+        declareWinner();
+    }
+})
 
 function getComputerChoice(){
     let choice = Math.random();
@@ -12,20 +38,16 @@ function getComputerChoice(){
         return "scissors"
     }
 }
-
-function getHumanChoice(){
-    const ch = prompt("Enter your choice! (rock,paper or scissors)");
-    return ch;
-}
-
-function playRound(){
-    let humanChoice = getHumanChoice();
+function playRound(humanChoice){
+    rounds++;
     let computerChoice = getComputerChoice();
-    console.log(`Human played ${humanChoice}`)
-    console.log(`Computer played ${computerChoice}`)
-    humanChoice.toLowerCase()
+
+    hChoice.textContent = `Human played ${humanChoice}`
+    cChoice.textContent = `Computer played ${computerChoice}`
+
     if (humanChoice == "rock" && computerChoice == "scissors"){
         humanScore++;
+        curr_score.textContent = `Human - ${humanScore} and Computer - ${computerScore} `
     }
     else if (humanChoice == "rock" && computerChoice == "paper"){
         computerScore++;
@@ -42,21 +64,17 @@ function playRound(){
     else if (humanChoice == "scissors" && computerChoice == "rock"){
         computerScore++;
     }
+    curr_score.textContent = `Human - ${humanScore} and Computer - ${computerScore} `
 }
 
-function playGame(){
-    for (let i=0;i<5;i++){
-        console.log(`Round ${i+1}!!`)
-        playRound()
-    }
+function declareWinner(){
     if (humanScore>computerScore){
-        console.log(`Human wins with score ${humanScore}!!`);
+        winner.textContent = `Human wins with score ${humanScore}!!`;
     }
     else if (humanScore<computerScore){
-        console.log(`Computer wins with scores ${computerScore} and ${humanScore}`)
+        winner.textContent = `Computer wins with scores ${computerScore} and ${humanScore}`;
     }
     else{
-        console.log("Draw!!")
+        winner.textContent = "Draw!!";
     }
 }
-playGame();
